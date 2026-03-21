@@ -1,0 +1,79 @@
+# API Documentation
+
+## User Registration
+
+### Endpoint: `POST /users/register`
+
+### Description
+This endpoint allows users to register a new account by providing their full name, email, and password. The system validates the input data, hashes the password for security, and returns a JWT token along with the user details upon successful registration.
+
+### Request
+- **Method**: POST
+- **Content-Type**: application/json
+
+#### Request Body
+The request body must be a JSON object containing the following fields:
+
+- `fullname` (object, required):
+  - `firstname` (string, required): The user's first name. Must be at least 3 characters long.
+  - `lastname` (string, optional): The user's last name. Must be at least 3 characters long if provided.
+- `email` (string, required): A valid email address.
+- `password` (string, required): The user's password. Must be at least 6 characters long.
+
+Example request body:
+```json
+{
+  "fullname": {
+    "firstname": "John",
+    "lastname": "Doe"
+  },
+  "email": "john.doe@example.com",
+  "password": "securepassword123"
+}
+```
+
+### Response
+
+#### Success (Status Code: 201)
+If the registration is successful, the endpoint returns a JSON object with the JWT token and user details.
+
+Example response:
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "_id": "60d5ecb74b24c72b8c8b4567",
+    "fullname": {
+      "firstname": "John",
+      "lastname": "Doe"
+    },
+    "email": "john.doe@example.com"
+  }
+}
+```
+
+#### Error (Status Code: 400)
+If there are validation errors, the endpoint returns a JSON object with an array of error messages.
+
+Example response:
+```json
+{
+  "errors": [
+    {
+      "msg": "Invalid Email",
+      "param": "email",
+      "location": "body"
+    },
+    {
+      "msg": "first name must be at least 3 characters long",
+      "param": "fullname.firstname",
+      "location": "body"
+    },
+    {
+      "msg": "password must be at least 6 characters long",
+      "param": "password",
+      "location": "body"
+    }
+  ]
+}
+```
