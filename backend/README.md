@@ -77,3 +77,49 @@ Example response:
   ]
 }
 ```
+
+## User Login
+
+### Endpoint: `POST /users/login`
+
+### Description
+This endpoint allows existing users to log in with email and password. On success, it returns a JWT token and the user data.
+
+### Request
+- **Method**: POST
+- **Content-Type**: application/json
+
+#### Request Body
+- `email` (string, required): A valid registered email address.
+- `password` (string, required): The account password.
+
+Example request body:
+```json
+{
+  "email": "john.doe@example.com",
+  "password": "securepassword123"
+}
+```
+
+### Response
+
+#### Success (Status Code: 200)
+```json
+{
+  "token": "eyJhb...",
+  "user": {
+    "_id": "60d5ecb74b24c72b8c8b4567",
+    "fullname": {
+      "firstname": "John",
+      "lastname": "Doe"
+    },
+    "email": "john.doe@example.com"
+  }
+}
+```
+
+#### Error (Status Code: 401)
+- invalid email or password
+
+#### Error (Status Code: 400)
+- validation errors in request body
