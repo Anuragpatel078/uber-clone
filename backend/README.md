@@ -123,3 +123,59 @@ Example request body:
 
 #### Error (Status Code: 400)
 - validation errors in request body
+
+## User Profile
+
+### Endpoint: `GET /users/profile`
+
+### Description
+Protected endpoint returning the current logged-in user profile. Requires JWT bearer token in `Authorization: Bearer <token>` or cookie `token`.
+
+### Request
+- **Method**: GET
+- **Headers**:
+  - `Authorization: Bearer <token>`
+
+### Response
+#### Success (Status Code: 200)
+```json
+{
+  "_id": "60d5ecb74b24c72b8c8b4567",
+  "fullname": {
+    "firstname": "John",
+    "lastname": "Doe"
+  },
+  "email": "john.doe@example.com",
+  "socketId": null
+}
+```
+
+#### Error (Status Code: 401)
+- Unauthorized (missing/invalid/expired token)
+
+#### Error (Status Code: 404)
+- User not found
+
+## User Logout
+
+### Endpoint: `GET /users/logout`
+
+### Description
+Invalidates the current JWT by adding it to blacklist and clearing the token cookie.
+
+### Request
+- **Method**: GET
+- **Headers**:
+  - `Authorization: Bearer <token>` or cookie `token`
+
+### Response
+#### Success (Status Code: 200)
+```json
+{
+  "message": "logged out"
+}
+```
+
+#### Error (Status Code: 401)
+- Unauthorized (missing/invalid/expired token)
+
