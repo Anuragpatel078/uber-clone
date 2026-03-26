@@ -8,7 +8,12 @@ module.exports.registerUser=async(req,res,next)=>{
  if(!errors.isEmpty()){
   return res.status(400).json({errors:errors.array()});
  }
+ 
  const { firstname, lastname, email, password } = req.body;
+ const isUserAlreadyExist=await userModel.findOne({email}); 
+ if(isUserAlreadyExist){
+  return res.status(400).json({message:'user with this email already exists'});
+ }
 
  if(!firstname || !email || !password){
   return res.status(400).json({ message: 'firstname, email and password are required' });
