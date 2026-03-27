@@ -192,31 +192,19 @@ This endpoint allows captains to register a new account by providing their full 
 #### Request Body
 The request body must be a JSON object containing the following fields:
 
-- `fullname` (object, required):
-  - `firstname` (string, required): The captain's first name. Must be at least 3 characters long.
-  - `lastname` (string, optional): The captain's last name. Must be at least 3 characters long if provided.
-- `email` (string, required): A valid email address.
-- `password` (string, required): The captain's password. Must be at least 6 characters long.
-- `vehicle` (object, required):
-  - `color` (string, required): The vehicle color. Must be at least 3 characters long.
-  - `plate` (string, required): The vehicle plate number. Must be at least 3 characters long.
-  - `capacity` (integer, required): The vehicle capacity. Must be at least 1.
-  - `vehicleType` (string, required): The type of vehicle. Must be one of: 'car', 'motorcycle', 'auto'.
-
-Example request body:
-```json
+```jsonc
 {
   "fullname": {
-    "firstname": "John",
-    "lastname": "Doe"
+    "firstname": "John",          // required, min length 3
+    "lastname": "Doe"            // optional, if present min length 3
   },
-  "email": "john.doe@example.com",
-  "password": "securepassword123",
+  "email": "john.doe@example.com", // required, valid email
+  "password": "securepassword123", // required, min length 6
   "vehicle": {
-    "color": "red",
-    "plate": "ABC123",
-    "capacity": 4,
-    "vehicleType": "car"
+    "color": "red",              // required, min length 3
+    "plate": "ABC123",           // required, min length 3
+    "capacity": 4,                 // required, integer min 1
+    "vehicleType": "car"         // required, one of car/motorcycle/auto
   }
 }
 ```
@@ -226,10 +214,9 @@ Example request body:
 #### Success (Status Code: 201)
 If the registration is successful, the endpoint returns a JSON object with the JWT token and captain details.
 
-Example response:
-```json
+```jsonc
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...", // JWT returned for auth
   "captain": {
     "_id": "60d5ecb74b24c72b8c8b4567",
     "fullname": {
@@ -237,7 +224,7 @@ Example response:
       "lastname": "Doe"
     },
     "email": "john.doe@example.com",
-    "status": "inactive",
+    "status": "inactive",          // default status after register
     "vehicle": {
       "color": "red",
       "plate": "ABC123",
